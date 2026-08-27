@@ -249,34 +249,7 @@
                             iframe = document.getElementById('main-frame');
                         }
 
-                        try {
-                            var response = await fetch('index2.html');
-                            var pageHTML = await response.text();
-
-                            var currentPath = window.location.pathname;
-                            var lastSlash = currentPath.lastIndexOf('/');
-                            var basePathDir = currentPath.substring(0, lastSlash + 1);
-                            var currentBase = window.location.origin + basePathDir;
-                            
-                            // Robust replacement
-                            pageHTML = pageHTML.replace(/<head>/i, '<head><base href="' + currentBase + '">');
-                            
-                            iframe.src = 'about:blank';
-                            setTimeout(function() {
-                                try {
-                                    var idoc = iframe.contentWindow.document;
-                                    idoc.open();
-                                    idoc.write(pageHTML);
-                                    idoc.close();
-                                } catch (e) {
-                                    console.warn('Iframe write failed, fallback to src', e);
-                                    iframe.src = 'index2.html';
-                                }
-                            }, 50);
-                        } catch (e) {
-                            console.error('App launch failed', e);
-                            iframe.src = 'index2.html';
-                        }
+                        iframe.src = new URL('index2.html', window.location.href).href;
                     }
 
                     const reqDns = urlParams.has('x_err');
