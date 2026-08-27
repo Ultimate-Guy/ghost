@@ -236,7 +236,18 @@
                         const overlay = document.getElementById('fv-cloak');
                         if (overlay) overlay.style.display = 'none';
                         document.title = 'Phantom Unblocked';
-                        const iframe = document.getElementById('main-frame');
+                        let iframe = document.getElementById('main-frame');
+
+                        if (!iframe) {
+                            await new Promise(resolve => {
+                                if (document.readyState === 'loading') {
+                                    document.addEventListener('DOMContentLoaded', resolve, { once: true });
+                                } else {
+                                    resolve();
+                                }
+                            });
+                            iframe = document.getElementById('main-frame');
+                        }
 
                         try {
                             var response = await fetch('index2.html');

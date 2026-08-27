@@ -114,7 +114,7 @@ window.SITE_CONFIG = {
     ],
 
     cloakPresets: [
-        { name: "Phantom", icon: "/favicon.svg", title: "Phantom Unblocked" },
+        { name: "Phantom", icon: "favicon.svg", title: "Phantom Unblocked" },
         { name: "Edpuzzle", icon: "https://edpuzzle.imgix.net/favicons/favicon-32.png", title: "Edpuzzle" },
         { name: "Google Docs", icon: "https://ssl.gstatic.com/docs/documents/images/kix-favicon7.ico", title: "Untitled document - Google Docs" },
         { name: "Canvas", icon: "https://du11hjcvx0uqb.cloudfront.net/dist/images/favicon-e10d657a73.ico", title: "Dashboard" },
