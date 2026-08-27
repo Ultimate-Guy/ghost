@@ -1,7 +1,10 @@
+const initScript = Array.from(document.scripts).find(script => script.src.includes('scripts/init.js'));
+const siteRoot = initScript ? initScript.src.split('scripts/init.js')[0] : `${window.location.origin}/`;
+
 const ProxyInit = {
     DEFAULT_WISP: window.SITE_CONFIG?.defaultWisp || "wss://glseries.net/wisp/",
     WISP_SERVERS: window.SITE_CONFIG?.wispServers || [],
-    BASE_PATH: (window.STATICSJ_BASE_PATH || "/staticsjv2/").replace(/\/?$/, '/'),
+    BASE_PATH: (window.STATICSJ_BASE_PATH || `${siteRoot}staticsjv2/`).replace(/\/?$/, '/'),
 
     async ping(url, timeout = 1000) {
         return new Promise(res => {
@@ -70,8 +73,7 @@ const ProxyInit = {
             if ('serviceWorker' in navigator) {
                 if (offlineEnabled) {
                     try {
-                        const swPath = window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/') + 1) + 'sw.js';
-                        await navigator.serviceWorker.register(swPath);
+                        await navigator.serviceWorker.register(`${siteRoot}sw.js`, { scope: siteRoot });
                     } catch (e) {
                         console.error('Main SW registration failed:', e);
                     }
